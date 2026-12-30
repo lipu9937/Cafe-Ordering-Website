@@ -1,3 +1,15 @@
+process.on('uncaughtException', (err) => {
+    console.error('UNCAUGHT EXCEPTION:', err);
+});
+
+process.on('unhandledRejection', (err) => {
+    console.error('UNHANDLED REJECTION:', err);
+});
+
+console.log('Starting Cafe Server...');
+
+
+
 const path = require('path'), os = require('os');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 require('express-async-errors');
